@@ -1,0 +1,91 @@
+<!DOCTYPE climatedata>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - Premium Weather Experience</title>
+    <meta name="description" content="A beautifully designed, premium weather application offering real-time forecasts and conditions.">
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Animation Layer -->
+        <div class="bg-gradient"></div>
+        <div class="glass-panel">
+            <header>
+                <h1><i class="fa-solid fa-cloud-sun-rain"></i> Weather</h1>
+                <form id="search-form" class="search-box">
+                    <input type="text" id="city-input" placeholder="Enter a city name..." autocomplete="off">
+                    <button type="submit" id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </header>
+
+            <main id="weather-content" class="hidden">
+                <section class="current-weather">
+                    <div class="location-header">
+                        <h2 id="location-name">City Name</h2>
+                        <p id="location-country">Country</p>
+                    </div>
+                    
+                    <div class="weather-main-info">
+                        <div class="weather-icon-container">
+                            <i id="weather-icon" class="fa-solid fa-sun weather-icon"></i>
+                        </div>
+                        <div class="temp-container">
+                            <span id="current-temp" class="temperature">--</span><span class="unit">°C</span>
+                        </div>
+                    </div>
+                    
+                    <p id="weather-description" class="weather-desc">Condition</p>
+                    
+                    <div class="weather-details">
+                        <div class="detail-card">
+                            <i class="fa-solid fa-wind"></i>
+                            <div>
+                                <p class="detail-label">Wind Speed</p>
+                                <p id="wind-speed" class="detail-value">-- km/h</p>
+                            </div>
+                        </div>
+                        <div class="detail-card">
+                            <i class="fa-solid fa-compass"></i>
+                            <div>
+                                <p class="detail-label">Wind Direction</p>
+                                <p id="wind-direction" class="detail-value">--°</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="forecast-section">
+                    <h3>7-Day Forecast</h3>
+                    <div class="forecast-container" id="forecast-container">
+                        <!-- Forecast cards will be injected here by JS -->
+                    </div>
+                </section>
+            </main>
+            
+            <div id="loading" class="state-message hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+            
+            <div id="error-message" class="state-message error hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p id="error-text">City not found. Please try again.</p>
+            </div>
+            
+            <div id="initial-message" class="state-message">
+                <i class="fa-regular fa-compass initial-icon"></i>
+                <p>Discover the weather in any city.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
